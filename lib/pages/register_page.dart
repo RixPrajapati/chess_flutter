@@ -55,9 +55,11 @@ class _RegisterPageState extends State<RegisterPage> {
                       color: const Color(0xFFECEFED),
                       borderRadius: BorderRadius.circular(14),
                     ),
-                    child: const Text(
-                      '♞',
-                      style: TextStyle(color: _green, fontSize: 34, height: 1),
+                    child: Image.asset(
+                      'assets/images/chess_logo.png',
+                      width: 42,
+                      height: 42,
+                      fit: BoxFit.contain,
                     ),
                   ),
                 ),

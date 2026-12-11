@@ -1,6 +1,5 @@
-
+import 'package:chess/pages/onboarding_page.dart';
 import 'package:flutter/material.dart';
-import 'login.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -21,9 +20,7 @@ class _SplashScreenState extends State<SplashScreen> {
 
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(
-          builder: (context) => const LoginPage(),
-        ),
+        MaterialPageRoute(builder: (context) => const OnboardingScreen()),
       );
     });
   }
@@ -45,13 +42,11 @@ class _SplashScreenState extends State<SplashScreen> {
                 color: const Color(0xFFECEFED),
                 borderRadius: BorderRadius.circular(22),
               ),
-              child: const Text(
-                '♞',
-                style: TextStyle(
-                  fontSize: 60,
-                  color: _green,
-                  height: 1,
-                ),
+              child: Image.asset(
+                'assets/images/chess_logo.png',
+                width: 72,
+                height: 72,
+                fit: BoxFit.contain,
               ),
             ),
 
@@ -72,10 +67,7 @@ class _SplashScreenState extends State<SplashScreen> {
             // Subtitle
             const Text(
               'Learn. Analyze. Improve.',
-              style: TextStyle(
-                fontSize: 14,
-                color: Color(0xFF46504B),
-              ),
+              style: TextStyle(fontSize: 14, color: Color(0xFF46504B)),
             ),
 
             const SizedBox(height: 35),
@@ -84,10 +76,7 @@ class _SplashScreenState extends State<SplashScreen> {
             const SizedBox(
               width: 25,
               height: 25,
-              child: CircularProgressIndicator(
-                strokeWidth: 2.5,
-                color: _green,
-              ),
+              child: CircularProgressIndicator(strokeWidth: 2.5, color: _green),
             ),
           ],
         ),

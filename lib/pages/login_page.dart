@@ -1,6 +1,7 @@
+import 'package:chess/pages/register_page.dart';
 import 'package:flutter/material.dart';
 
-import 'register.dart';
+import 'dashboard_page.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -21,8 +22,8 @@ class _LoginPageState extends State<LoginPage> {
   void _submit() {
     if (!_formKey.currentState!.validate()) return;
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Sign in is not connected yet.')),
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute<void>(builder: (_) => const DashboardPage()),
     );
   }
 
@@ -48,9 +49,11 @@ class _LoginPageState extends State<LoginPage> {
                       border: Border.all(color: _border),
                       borderRadius: BorderRadius.circular(14),
                     ),
-                    child: const Text(
-                      '♞',
-                      style: TextStyle(color: _green, fontSize: 34, height: 1),
+                    child: Image.asset(
+                      'assets/images/chess_logo.png',
+                      width: 42,
+                      height: 42,
+                      fit: BoxFit.contain,
                     ),
                   ),
                 ),
