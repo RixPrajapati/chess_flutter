@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'pages/column_page.dart';
+
+import 'pages/splash.dart';
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -8,8 +9,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return const MaterialApp(
       debugShowCheckedModeBanner: false,
-      // home: TextClassPage(),
-      home: ColumnPage(),
+      home: SplashScreen(),
     );
   }
 }

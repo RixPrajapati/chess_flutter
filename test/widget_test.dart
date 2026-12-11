@@ -1,30 +1,78 @@
-// // This is a basic Flutter widget test.
-// //
-// // To perform an interaction with a widget in your test, use the WidgetTester
-// // utility in the flutter_test package. For example, you can send tap and scroll
-// // gestures. You can also use WidgetTester to find child widgets in the widget
-// // tree, read text, and verify that the values of widget properties are correct.
+import 'package:chess/pages/login.dart';
+import 'package:chess/pages/register.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
 
-// import 'package:flutter/material.dart';
-// import 'package:flutter_test/flutter_test.dart';
+void main() {
+  group('LoginPage', () {
+    testWidgets('shows the login form and validates required fields', (
+      tester,
+    ) async {
+      await tester.pumpWidget(const MaterialApp(home: LoginPage()));
 
-// import 'package:chess/main.dart';
+      expect(find.text('Chess Coach AI'), findsOneWidget);
+      expect(
+        find.text('Welcome back! Sign in to continue your\nchess learning.'),
+        findsOneWidget,
+      );
+      expect(find.byType(TextFormField), findsNWidgets(2));
 
-// void main() {
-//   testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-//     // Build our app and trigger a frame.
-//     await tester.pumpWidget(const MyApp());
+      await tester.tap(find.widgetWithText(FilledButton, 'Login'));
+      await tester.pumpAndSettle();
 
-//     // Verify that our counter starts at 0.
-//     expect(find.text('0'), findsOneWidget);
-//     expect(find.text('1'), findsNothing);
+      expect(find.text('Enter your email'), findsOneWidget);
+      expect(find.text('Enter your password'), findsOneWidget);
+    });
 
-//     // Tap the '+' icon and trigger a frame.
-//     await tester.tap(find.byIcon(Icons.add));
-//     await tester.pump();
+    testWidgets('toggles password visibility', (tester) async {
+      await tester.pumpWidget(const MaterialApp(home: LoginPage()));
 
-//     // Verify that our counter has incremented.
-//     expect(find.text('0'), findsNothing);
-//     expect(find.text('1'), findsOneWidget);
-//   });
-// }
+      expect(
+        tester
+            .widget<EditableText>(
+              find.descendant(
+                of: find.byType(TextFormField).last,
+                matching: find.byType(EditableText),
+              ),
+            )
+            .obscureText,
+        isTrue,
+      );
+
+      await tester.tap(find.byTooltip('Show password'));
+      await tester.pump();
+
+      expect(find.byTooltip('Hide password'), findsOneWidget);
+      expect(
+        tester
+            .widget<EditableText>(
+              find.descendant(
+                of: find.byType(TextFormField).last,
+                matching: find.byType(EditableText),
+              ),
+            )
+            .obscureText,
+        isFalse,
+      );
+    });
+
+    testWidgets('navigates to registration and back to login', (tester) async {
+      await tester.pumpWidget(const MaterialApp(home: LoginPage()));
+
+      await tester.tap(find.text('Register'));
+      await tester.pumpAndSettle();
+      expect(find.byType(RegisterPage), findsOneWidget);
+
+      final loginButton = find.widgetWithText(TextButton, 'Login');
+      await tester.ensureVisible(loginButton);
+      await tester.tap(loginButton);
+      await tester.pumpAndSettle();
+
+      expect(find.byType(RegisterPage), findsNothing);
+      expect(
+        find.text('Welcome back! Sign in to continue your\nchess learning.'),
+        findsOneWidget,
+      );
+    });
+  });
+}
