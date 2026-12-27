@@ -15,4 +15,14 @@ void main() {
       expect(find.text(title), findsOneWidget);
     }
   });
+  testWidgets('opens full sample history from the weekly overview', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const MaterialApp(home: DashboardPage()));
+    expect(find.text('5 of 7 games played'), findsOneWidget);
+    expect(find.text('Arun'), findsNothing);
+    await tester.tap(find.text('See all'));
+    await tester.pumpAndSettle();
+    expect(find.text('Arun'), findsOneWidget);
+  });
 }

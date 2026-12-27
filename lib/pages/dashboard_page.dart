@@ -24,8 +24,129 @@ class _DashboardPageState extends State<DashboardPage> {
         ),
       ),
       body: SafeArea(
-        child: Center(
-          child: Image.asset('assets/images/chess_logo.png', width: 100),
+        child: Align(
+          alignment: Alignment.topCenter,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 620),
+            child: ListView(
+              key: PageStorageKey(selected),
+              padding: const EdgeInsets.all(16),
+              children: [
+                if (selected != 1) ...[
+                  Container(
+                    padding: const EdgeInsets.all(22),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF174A39),
+                      borderRadius: BorderRadius.circular(24),
+                    ),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                selected == 0
+                                    ? 'Welcome back, Alex'
+                                    : 'Alex Morgan',
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              const SizedBox(height: 16),
+                              const Text(
+                                '1,284',
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 36,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                              const Text(
+                                'Rapid rating',
+                                style: TextStyle(color: Color(0xFFCCEAD9)),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Image.asset('assets/images/chess_logo.png', width: 74),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+                  const Text(
+                    'Weekly goal',
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  ),
+                  const SizedBox(height: 10),
+                  LinearProgressIndicator(
+                    value: games.length / 7,
+                    minHeight: 9,
+                    borderRadius: const BorderRadius.all(Radius.circular(6)),
+                  ),
+                  const SizedBox(height: 8),
+                  Text('${games.length} of 7 games played'),
+                  const SizedBox(height: 16),
+                ],
+                if (selected == 2) ...[
+                  const ListTile(
+                    leading: Icon(Icons.local_fire_department_outlined),
+                    title: Text('Practice streak'),
+                    trailing: Text('4 days'),
+                  ),
+                  const ListTile(
+                    leading: Icon(Icons.timer_outlined),
+                    title: Text('Favorite format'),
+                    trailing: Text('Rapid'),
+                  ),
+                ] else ...[
+                  if (selected == 0)
+                    Row(
+                      children: [
+                        const Expanded(
+                          child: Text(
+                            'Recent games',
+                            style: TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                        TextButton(
+                          onPressed: () => setState(() => selected = 1),
+                          child: const Text('See all'),
+                        ),
+                      ],
+                    ),
+                  for (final (name, detail, result) in games.take(
+                    selected == 0 ? 3 : games.length,
+                  ))
+                    Card(
+                      color: Colors.white,
+                      elevation: 0,
+                      child: ListTile(
+                        leading: CircleAvatar(child: Text(name[0])),
+                        title: Text(name),
+                        subtitle: Text(detail),
+                        trailing: Text(
+                          result,
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            color: switch (result) {
+                              'Won' => const Color(0xFF245E49),
+                              'Lost' => const Color(0xFFA43D33),
+                              _ => Colors.blueGrey,
+                            },
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              ],
+            ),
+          ),
         ),
       ),
       bottomNavigationBar: NavigationBar(
@@ -48,3 +169,11 @@ class _DashboardPageState extends State<DashboardPage> {
     );
   }
 }
+
+const games = [
+  ('Maya', 'Rapid / Today', 'Won'),
+  ('Sam', 'Blitz / Today', 'Draw'),
+  ('Nina', 'Rapid / Yesterday', 'Lost'),
+  ('Leo', 'Rapid / 2 days ago', 'Won'),
+  ('Arun', 'Blitz / 3 days ago', 'Won'),
+];
