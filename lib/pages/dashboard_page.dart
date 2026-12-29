@@ -83,6 +83,7 @@ class _DashboardPageState extends State<DashboardPage> {
                   ),
                   const SizedBox(height: 10),
                   LinearProgressIndicator(
+                    semanticsLabel: 'Weekly game goal',
                     value: games.length / 7,
                     minHeight: 9,
                     borderRadius: const BorderRadius.all(Radius.circular(6)),
