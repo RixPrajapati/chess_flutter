@@ -139,7 +139,7 @@ class _DashboardPageState extends State<DashboardPage> {
                             color: switch (result) {
                               'Won' => const Color(0xFF245E49),
                               'Lost' => const Color(0xFFA43D33),
-                              _ => Colors.blueGrey,
+                              _ => Colors.blueGrey.shade700,
                             },
                           ),
                         ),
