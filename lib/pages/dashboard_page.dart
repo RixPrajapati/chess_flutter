@@ -152,6 +152,7 @@ class _DashboardPageState extends State<DashboardPage> {
         ),
       ),
       bottomNavigationBar: NavigationBar(
+        indicatorColor: const Color(0xFFCCEAD9),
         selectedIndex: selected,
         onDestinationSelected: (index) => setState(() => selected = index),
         destinations: const [
