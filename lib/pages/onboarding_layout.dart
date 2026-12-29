@@ -26,6 +26,8 @@ class OnboardingLayout extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final logoSize = MediaQuery.sizeOf(context).height < 600 ? 112.0 : 144.0;
+
     return Scaffold(
       backgroundColor: background,
       body: SafeArea(
@@ -62,10 +64,6 @@ class OnboardingLayout extends StatelessWidget {
               Expanded(
                 child: LayoutBuilder(
                   builder: (context, constraints) {
-                    final logoSize = constraints.maxHeight < 500
-                        ? 112.0
-                        : 144.0;
-
                     return SingleChildScrollView(
                       child: ConstrainedBox(
                         constraints: BoxConstraints(
@@ -81,7 +79,7 @@ class OnboardingLayout extends StatelessWidget {
                               decoration: BoxDecoration(
                                 color: Colors.white,
                                 border: Border.all(color: border),
-                                borderRadius: BorderRadius.circular(12),
+                                borderRadius: BorderRadius.circular(16),
                               ),
                               child: Image.asset(
                                 'assets/images/chess_logo.png',
@@ -101,18 +99,13 @@ class OnboardingLayout extends StatelessWidget {
                               ),
                             ),
                             const SizedBox(height: 10),
-                            Padding(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 8,
-                              ),
-                              child: Text(
-                                description,
-                                textAlign: TextAlign.center,
-                                style: const TextStyle(
-                                  fontSize: 14,
-                                  height: 1.5,
-                                  color: muted,
-                                ),
+                            Text(
+                              description,
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(
+                                fontSize: 14,
+                                height: 1.5,
+                                color: muted,
                               ),
                             ),
                             const SizedBox(height: 30),
@@ -124,14 +117,11 @@ class OnboardingLayout extends StatelessWidget {
                                   duration: const Duration(milliseconds: 200),
                                   width: active ? 24 : 8,
                                   height: 8,
-                                  margin: EdgeInsets.only(
-                                    left: index == 0 ? 0 : 4,
-                                    right: index == 2 ? 0 : 4,
+                                  margin: const EdgeInsets.symmetric(
+                                    horizontal: 4,
                                   ),
                                   decoration: BoxDecoration(
-                                    color: active
-                                        ? green
-                                        : const Color(0xFFC5CEC9),
+                                    color: active ? green : border,
                                     borderRadius: BorderRadius.circular(10),
                                   ),
                                 );
