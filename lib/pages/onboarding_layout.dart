@@ -16,6 +16,8 @@ class OnboardingLayout extends StatelessWidget {
   static const muted = Color(0xFF46504B);
   static const background = Color(0xFFF8FAF8);
   static const border = Color(0xFFC5CEC9);
+  static const openSansVariable = 'OpenSans Variable';
+  static const openSansItalic = 'OpenSans Italic';
 
   final String title;
   final String description;
@@ -42,6 +44,7 @@ class OnboardingLayout extends StatelessWidget {
                   const Text(
                     'Chess Coach AI',
                     style: TextStyle(
+                      fontFamily: openSansVariable,
                       fontSize: 16,
                       fontWeight: FontWeight.w700,
                       color: ink,
@@ -54,6 +57,7 @@ class OnboardingLayout extends StatelessWidget {
                     child: const Text(
                       'Skip',
                       style: TextStyle(
+                        fontFamily: openSansVariable,
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
                       ),
@@ -93,6 +97,7 @@ class OnboardingLayout extends StatelessWidget {
                               title,
                               textAlign: TextAlign.center,
                               style: const TextStyle(
+                                fontFamily: openSansVariable,
                                 fontSize: 22,
                                 fontWeight: FontWeight.w700,
                                 color: ink,
@@ -103,6 +108,8 @@ class OnboardingLayout extends StatelessWidget {
                               description,
                               textAlign: TextAlign.center,
                               style: const TextStyle(
+                                fontFamily: openSansItalic,
+                                fontStyle: FontStyle.italic,
                                 fontSize: 14,
                                 height: 1.5,
                                 color: muted,
@@ -146,6 +153,7 @@ class OnboardingLayout extends StatelessWidget {
                       borderRadius: BorderRadius.circular(8),
                     ),
                     textStyle: const TextStyle(
+                      fontFamily: openSansVariable,
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
                     ),

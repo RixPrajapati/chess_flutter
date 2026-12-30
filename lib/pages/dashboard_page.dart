@@ -48,8 +48,8 @@ class _DashboardPageState extends State<DashboardPage> {
                             children: [
                               Text(
                                 selected == 0
-                                    ? 'Welcome back, Alex'
-                                    : 'Alex Morgan',
+                                    ? 'Welcome back, Nepali103'
+                                    : 'Rix Prajapati',
                                 style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 18,
@@ -174,9 +174,10 @@ class _DashboardPageState extends State<DashboardPage> {
 }
 
 const games = [
-  ('Maya', 'Rapid / Today', 'Won'),
-  ('Sam', 'Blitz / Today', 'Draw'),
-  ('Nina', 'Rapid / Yesterday', 'Lost'),
-  ('Leo', 'Rapid / 2 days ago', 'Won'),
-  ('Arun', 'Blitz / 3 days ago', 'Won'),
+  ('Nelish', 'Rapid / Today', 'Won'),
+  ('Rix', 'Blitz / Today', 'Draw'),
+  ('Rix', 'Rapid / Yesterday', 'Lost'),
+  ('Alex', 'Rapid / 2 days ago', 'Won'),
+  ('Jay', 'Blitz / 3 days ago', 'Won'),
+  ('Suraj', 'Blitz / 4 days ago', 'Won'),
 ];

@@ -13,6 +13,21 @@ void main() {
       await tester.pumpWidget(const MaterialApp(home: OnboardingScreen()));
 
       expect(find.text('Play & Practice Chess'), findsOneWidget);
+      final titleStyle = tester
+          .widget<Text>(find.text('Play & Practice Chess'))
+          .style;
+      expect(titleStyle?.fontFamily, 'OpenSans Variable');
+      expect(
+        tester
+            .widget<Text>(
+              find.text(
+                'Play games on a clean 8×8 board and practice your moves at your own pace.',
+              ),
+            )
+            .style
+            ?.fontFamily,
+        'OpenSans Italic',
+      );
 
       await tester.tap(find.widgetWithText(FilledButton, 'Next'));
       await tester.pumpAndSettle();

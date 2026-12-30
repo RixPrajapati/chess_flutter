@@ -61,3 +61,9 @@ flutter:
     - family: Manrope
       fonts:
         - asset: assets/fonts/Manrope.ttf
+    - family: OpenSans Italic
+      fonts:
+        - asset: assets/fonts/OpenSans-Italic.ttf
+    - family: OpenSans Variable
+      fonts:
+        - asset: assets/fonts/OpenSans-VariableFont.ttf
